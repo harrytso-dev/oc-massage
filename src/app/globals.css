@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+/*
+ * Runtime values. --primary / --accent / --background come from
+ * config.theme via an inline style on <html> in the root layout, so a new
+ * client only ever needs to edit config.ts, never this file.
+ */
+:root {
+  --primary: #0f5c56;
+  --accent: #b5693f;
+  --background: #faf7f2;
+
+  --font-heading: var(--font-sans-heading);
+  --font-body: var(--font-sans-body);
+}
+
+[data-font="serif"] {
+  --font-heading: var(--font-serif-heading);
+  --font-body: var(--font-serif-body);
+}
+
+[data-font="elegant"] {
+  --font-heading: var(--font-elegant-heading);
+  --font-body: var(--font-elegant-body);
+}
+
+@theme inline {
+  --color-primary: var(--primary);
+  --color-accent: var(--accent);
+  --color-background: var(--background);
+  --color-ink: #1c1917;
+
+  --font-heading: var(--font-heading);
+  --font-body: var(--font-body);
+
+  --radius-card: 1rem;
+  --radius-control: 0.5rem;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+body {
+  background: var(--color-background);
+  color: var(--color-ink);
+  font-family: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-heading), ui-serif, serif;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
